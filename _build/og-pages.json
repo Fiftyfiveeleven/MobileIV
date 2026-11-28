@@ -1,0 +1,152 @@
+{
+ "home": {
+  "headline": "IV therapy,<br><em>delivered.</em>",
+  "sub": "A licensed nurse comes to your home.<br>Jupiter + Palm Beach County",
+  "pill": "Drips from $150"
+ },
+ "iv-menu": {
+  "headline": "The IV menu.<br><em>Seven drips.</em>",
+  "sub": "Every drip starts with 1 liter of IV fluids,<br>delivered by a licensed nurse.",
+  "pill": "$150 – $435"
+ },
+ "iv-menu--foundational-meyers": {
+  "headline": "Foundational Meyers<br><em>IV drip.</em>",
+  "sub": "Recharge and replenish.<br>Delivered by a licensed nurse.",
+  "pill": "$245"
+ },
+ "iv-menu--travel-defense": {
+  "headline": "Travel Defense<br><em>IV drip.</em>",
+  "sub": "Travel + flu season.<br>Delivered by a licensed nurse.",
+  "pill": "$250"
+ },
+ "iv-menu--recover": {
+  "headline": "Recover<br><em>IV drip.</em>",
+  "sub": "Bouncing back.<br>Delivered by a licensed nurse.",
+  "pill": "$235"
+ },
+ "iv-menu--glow": {
+  "headline": "Glow<br><em>IV drip.</em>",
+  "sub": "Brighter skin for your big day.<br>Delivered by a licensed nurse.",
+  "pill": "$300"
+ },
+ "iv-menu--optimized-meyers": {
+  "headline": "Optimized Meyers<br><em>IV drip.</em>",
+  "sub": "Running on empty.<br>Delivered by a licensed nurse.",
+  "pill": "$350"
+ },
+ "iv-menu--your-call": {
+  "headline": "Your Call<br><em>IV drip.</em>",
+  "sub": "Build your own.<br>Delivered by a licensed nurse.",
+  "pill": "$150"
+ },
+ "iv-menu--get-right": {
+  "headline": "Get Right<br><em>IV drip.</em>",
+  "sub": "Flu, stomach bug, rough night.<br>Delivered by a licensed nurse.",
+  "pill": "$435"
+ },
+ "ingredients": {
+  "headline": "What's in<br><em>your drip.</em>",
+  "sub": "Glutathione, NAD+, vitamin C, B12, zinc<br>+ more, explained in plain language.",
+  "pill": "Ingredient guide"
+ },
+ "how-it-works": {
+  "headline": "Three steps.<br><em>Zero waiting rooms.</em>",
+  "sub": "Text us. A nurse arrives.<br>Relax for 45 to 60 minutes.",
+  "pill": "Book by text"
+ },
+ "group-iv-therapy": {
+  "headline": "IVs for the<br><em>whole group.</em>",
+  "sub": "Bridal parties, families + teams,<br>treated in one visit.",
+  "pill": "Ages 10+"
+ },
+ "service-areas": {
+  "headline": "We make<br><em>house calls.</em>",
+  "sub": "Jupiter to Stuart: Palm Beach County<br>+ the Treasure Coast",
+  "pill": "Drips from $150"
+ },
+ "service-areas--jupiter-fl": {
+  "headline": "Mobile IV in<br><em>Jupiter, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--tequesta-fl": {
+  "headline": "Mobile IV in<br><em>Tequesta, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--juno-beach-fl": {
+  "headline": "Mobile IV in<br><em>Juno Beach, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--palm-beach-gardens-fl": {
+  "headline": "Mobile IV in<br><em>Palm Beach Gardens, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--north-palm-beach-fl": {
+  "headline": "Mobile IV in<br><em>North Palm Beach, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--hobe-sound-fl": {
+  "headline": "Mobile IV in<br><em>Hobe Sound, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--stuart-fl": {
+  "headline": "Mobile IV in<br><em>Stuart, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "service-areas--west-palm-beach-fl": {
+  "headline": "Mobile IV in<br><em>West Palm Beach, FL.</em>",
+  "sub": "A licensed nurse comes to your<br>home, office or hotel.",
+  "pill": "Drips from $150"
+ },
+ "about": {
+  "headline": "Licensed nurses.<br><em>We come to you.</em>",
+  "sub": "RN-led mobile IV therapy,<br>overseen by a medical director.",
+  "pill": "Jupiter, FL"
+ },
+ "safety": {
+  "headline": "Screened first.<br><em>Every drip.</em>",
+  "sub": "Licensed nurses + a health screening<br>before every single visit.",
+  "pill": "RN every visit"
+ },
+ "faq": {
+  "headline": "Good questions.<br><em>Straight answers.</em>",
+  "sub": "Cost, safety, timing and more:<br>mobile IV therapy FAQ.",
+  "pill": "Drips from $150"
+ },
+ "contact": {
+  "headline": "Feel better.<br><em>Don't get up.</em>",
+  "sub": "Text us how you're feeling<br>and where you are.",
+  "pill": "Text to book"
+ },
+ "guides": {
+  "headline": "Know before<br><em>you drip.</em>",
+  "sub": "Plain-language IV therapy guides<br>from our nursing team.",
+  "pill": "Free guides"
+ },
+ "guides--mobile-iv-therapy-cost": {
+  "headline": "How Much Does Mobile IV Therapy Cost in Palm Beach County?",
+  "sub": "Every drip on our menu, what&#x27;s in it, and what affects the price.",
+  "pill": "Free guide"
+ },
+ "guides--what-to-expect-at-home-iv": {
+  "headline": "What to Expect at Your First At-Home IV Therapy Visit",
+  "sub": "From the first text to the last drop, step by step.",
+  "pill": "Free guide"
+ },
+ "guides--iv-therapy-when-sick": {
+  "headline": "IV Therapy for Flu, Colds and Stomach Bugs: When It Helps",
+  "sub": "How IV fluids help when you&#x27;re sick, and when to see a doctor instead.",
+  "pill": "Free guide"
+ },
+ "guides--iv-hydration-vs-drinking-water": {
+  "headline": "IV Hydration vs. Drinking Water: What&#x27;s the Difference?",
+  "sub": "When drinking is enough, and when an IV makes sense.",
+  "pill": "Free guide"
+ }
+}

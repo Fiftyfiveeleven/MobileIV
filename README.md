@@ -21,6 +21,13 @@ All copy lives in `_build/build.py` (drips, prices, ingredients, towns, FAQ,
 guides). Change it, then run:
 
     python3 _build/build.py
+    node _build/og.js        # re-render social share images (needs Playwright)
+
+`og.js` renders a branded 1200x630 share image for every page into
+`assets/og/` (and copies the home one to `/og-image.jpg`). Re-run it when you
+change a page title, price or town. After a deploy, check how links look with
+https://www.opengraph.xyz or Facebook's Sharing Debugger (use "Scrape Again"
+to refresh an old preview).
 
 ## Page map
 - /                        Home
@@ -32,4 +39,6 @@ guides). Change it, then run:
 - /service-areas/ + 8 town pages
 - /about/  /safety/  /faq/  /contact/
 - /guides/ + 4 articles (Article schema)
+- /404.html               Custom not-found page (Vercel serves it automatically, noindex)
 - sitemap.xml, robots.txt (allows AI crawlers), llms.txt (AI summary)
+- assets/og/               Per-page social share images (Open Graph + X/Twitter cards)

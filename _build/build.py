@@ -396,12 +396,49 @@ def aside_book(extra=""):
 <div class="box"><h3>IV menu</h3><ul>{drips}</ul></div>
 </aside>'''
 
+OG = {}
+def og_key(path):
+    return "home" if path in ("", "404.html") else path.strip("/").replace("/", "--")
+
+def og_spec(path):
+    """Headline (<em> = aqua), subline, price pill for each page's 1200x630 share image."""
+    parts = path.strip("/").split("/")
+    if path in ("", "404.html"):
+        return ("IV therapy,<br><em>delivered.</em>", "A licensed nurse comes to your home.<br>Jupiter + Palm Beach County", "Drips from $150")
+    if parts[0] == "iv-menu" and len(parts) == 2:
+        d = DRIP[parts[1]]
+        return (f'{e(d["name"])}<br><em>IV drip.</em>', f'{e(d["tag"])}.<br>Delivered by a licensed nurse.', f'${d["price"]}')
+    if parts[0] == "service-areas" and len(parts) == 2:
+        a = AREA[parts[1]]
+        return (f'Mobile IV in<br><em>{e(a["city"])}, FL.</em>', "A licensed nurse comes to your<br>home, office or hotel.", "Drips from $150")
+    if parts[0] == "guides" and len(parts) == 2:
+        g = next(x for x in GUIDES if x["slug"] == parts[1])
+        return (e(g["title"]), e(g["short"]), "Free guide")
+    return {
+     "iv-menu": ("The IV menu.<br><em>Seven drips.</em>", "Every drip starts with 1 liter of IV fluids,<br>delivered by a licensed nurse.", "$150 – $435"),
+     "service-areas": ("We make<br><em>house calls.</em>", "Jupiter to Stuart: Palm Beach County<br>+ the Treasure Coast", "Drips from $150"),
+     "ingredients": ("What's in<br><em>your drip.</em>", "Glutathione, NAD+, vitamin C, B12, zinc<br>+ more, explained in plain language.", "Ingredient guide"),
+     "how-it-works": ("Three steps.<br><em>Zero waiting rooms.</em>", "Text us. A nurse arrives.<br>Relax for 45 to 60 minutes.", "Book by text"),
+     "group-iv-therapy": ("IVs for the<br><em>whole group.</em>", "Bridal parties, families + teams,<br>treated in one visit.", "Ages 10+"),
+     "about": ("Licensed nurses.<br><em>We come to you.</em>", "RN-led mobile IV therapy,<br>overseen by a medical director.", "Jupiter, FL"),
+     "safety": ("Screened first.<br><em>Every drip.</em>", "Licensed nurses + a health screening<br>before every single visit.", "RN every visit"),
+     "faq": ("Good questions.<br><em>Straight answers.</em>", "Cost, safety, timing and more:<br>mobile IV therapy FAQ.", "Drips from $150"),
+     "contact": ("Feel better.<br><em>Don't get up.</em>", "Text us how you're feeling<br>and where you are.", "Text to book"),
+     "guides": ("Know before<br><em>you drip.</em>", "Plain-language IV therapy guides<br>from our nursing team.", "Free guides"),
+    }[parts[0]]
+
 PAGES = []
 def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website", noindex=False):
     url = BASE + "/" + path
+    key = og_key(path)
+    if not noindex:
+        h, sub, pill = og_spec(path)
+        OG[key] = {"headline": h, "sub": sub, "pill": pill}
+    og_img = f"{BASE}/og-image.jpg" if noindex else f"{BASE}/assets/og/{key}.jpg"
     graph = [business(), {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": NAME, "publisher": {"@id": BIZ_ID}},
              {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": BASE + "/#website"},
-              "about": {"@id": BIZ_ID}, "dateModified": UPDATED, "inLanguage": "en-US"}]
+              "about": {"@id": BIZ_ID}, "dateModified": UPDATED, "inLanguage": "en-US",
+              "primaryImageOfPage": {"@type": "ImageObject", "url": og_img, "width": 1200, "height": 630}}]
     if cr: graph.append(crumbs_ld(cr))
     graph += (ld or [])
     if NAME in title or len(title) + 35 > 66:
@@ -415,19 +452,25 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+{"" if noindex else f'<link rel="canonical" href="{url}">'}
 {'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 <meta name="theme-color" content="#0C2340">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(NAME)}">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/og-image.jpg">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(NAME)} mobile IV therapy">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="{e(title)}: {e(NAME)}">
+{f'<meta property="article:published_time" content="{UPDATED}"><meta property="article:modified_time" content="{UPDATED}">' if og_type == "article" else ""}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(full_title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{e(title)}: {e(NAME)}">
 <meta name="geo.region" content="US-FL"><meta name="geo.placename" content="Jupiter">
 <link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="icon" href="/favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -890,15 +933,30 @@ def build_guides():
 </article>{aside_book(f'<div class="box"><h3>More guides</h3><ul>{more}</ul></div>')}</div></section>
 {cta()}'''
         art = {"@type": "Article", "@id": BASE + url + "#article", "headline": g["title"], "description": g["desc"], "datePublished": UPDATED, "dateModified": UPDATED,
-               "author": {"@id": BIZ_ID}, "publisher": {"@id": BIZ_ID}, "mainEntityOfPage": BASE + url, "image": BASE + "/og-image.jpg",
+               "author": {"@id": BIZ_ID}, "publisher": {"@id": BIZ_ID}, "mainEntityOfPage": BASE + url, "image": f'{BASE}/assets/og/{og_key(url.strip("/") + "/")}.jpg',
                "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer p"]}}
         page(url.strip("/") + "/", g["title"], g["desc"], body, [art], cr, og_type="article")
 
 # ================================================================ 404 + extras
 def build_extras():
-    body = f'''<header class="phero" style="padding:96px 0"><div class="w center"><h1>Page not found</h1><p class="lead" style="margin:16px auto 28px">That page may have moved. Here's where to go next.</p>
-<div class="btns" style="justify-content:center"><a class="btn btn-p" href="/">Home</a><a class="btn btn-o" href="/iv-menu/">IV menu</a><a class="btn btn-o" href="/contact/">Book</a></div></div></header>'''
-    page("404.html", "Page not found", "Page not found.", body, noindex=True)
+    drips = "".join(f'<a class="tile" href="/iv-menu/{d["slug"]}/"><h3>{e(d["name"])}</h3><p>${d["price"]} · {e(d["tag"])}</p></a>' for d in DRIPS)
+    areas = "".join(f'<a href="/service-areas/{a["slug"]}/">{e(a["city"])}</a>' for a in AREAS)
+    body = f'''<header class="phero"><div class="w center" style="padding-top:40px;padding-bottom:16px">
+<p class="kick" style="justify-content:center">Error 404</p>
+<h1 style="margin-left:auto;margin-right:auto">This page took a<br><span class="wv">wrong turn.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12c40-10 80 6 120-2s80-8 120 0 40 4 52 2" fill="none" stroke="#E2493B" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+<p class="lead" style="margin:22px auto 30px">The page you're looking for may have moved or no longer exists. Here's where to go next, or just text us and a real person will help.</p>
+<div class="btns" style="justify-content:center"><a class="btn btn-p" href="{sms("Hi! I would like to book an IV.")}">{ic("chat",18)}Text {PHONE1}</a><a class="btn btn-o" href="/">Back to home</a></div>
+</div></header>
+<section class="sec tight"><div class="w">
+ <div class="head"><span class="kick">The IV menu</span><h2>Looking for a drip?</h2></div>
+ <div class="g4">{drips}<a class="tile" href="/iv-menu/"><h3>Full menu →</h3><p>Compare all drips + prices</p></a></div>
+</div></section>
+<section class="sec tight bg-foam"><div class="w g2">
+ <div><span class="kick">Popular pages</span><h2>Or try one of these.</h2>
+ <div class="areas" style="margin-top:20px"><a href="/how-it-works/">How it works</a><a href="/faq/">FAQ</a><a href="/ingredients/">Ingredient guide</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact + booking</a></div></div>
+ <div><span class="kick">Service areas</span><h2>Where we go.</h2><div class="areas" style="margin-top:20px">{areas}</div></div>
+</div></section>'''
+    page("404.html", "Page not found", "This page may have moved. Browse the IV menu, service areas or text us to book.", body, noindex=True)
 
     urls = "\n".join(f'  <url><loc>{BASE}/{p}</loc><lastmod>{UPDATED}</lastmod><priority>{"1.0" if p=="" else "0.8" if p.count("/")==1 else "0.6"}</priority></url>' for p in PAGES)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
@@ -940,4 +998,6 @@ def build_extras():
 if __name__ == "__main__":
     build_home(); build_menu(); build_ingredients(); build_how(); build_group(); build_areas()
     build_about(); build_safety(); build_faq(); build_contact(); build_guides(); build_extras()
-    print(f"Built {len(PAGES)} indexable pages + 404")
+    json.dump(OG, open(os.path.join(ROOT, "_build", "og-pages.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"Built {len(PAGES)} indexable pages + 404; {len(OG)} share images listed in _build/og-pages.json")
+    print("Run `node _build/og.js` to (re)render share images.")
