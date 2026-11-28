@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://optimizediv.com"
-UPDATED = "2026-11-17"
+UPDATED = "2026-11-28"
 UPDATED_H = "November 2026"
 
 NAME = "Optimized Performance & Wellness"
@@ -88,7 +88,8 @@ DRIPS = [
   best=["You feel completely drained","Busy seasons, long work weeks or burnout","When Foundational Meyers isn't quite enough"],
   body="""<p>Optimized Meyers is the full-strength version of our signature drip. It has the same well-rounded formula, but with optimized doses of vitamin C and glutathione for a deeper reset when you're running on empty.</p>
 <p>Choose it when you've been burning the candle at both ends, are coming off a demanding stretch, or want the most complete version of our everyday wellness drip.</p>""",
-  faqs=[("Who is Optimized Meyers best for?","People who feel completely run-down and want a deeper reset. It has the same core ingredients as Foundational Meyers with higher doses of vitamin C and glutathione.")]),
+  faqs=[("How long does the Optimized Meyers drip take?","About 45 to 60 minutes once your nurse has completed your health screening and placed the IV."),
+        ("Who is Optimized Meyers best for?","People who feel completely run-down and want a deeper reset. It has the same core ingredients as Foundational Meyers with higher doses of vitamin C and glutathione.")]),
  dict(slug="your-call", name="Your Call", price=150, tag="Build your own", popular=False, goals="sick recover well glow",
   short="IV fluids plus any 3 add-ins you choose from the list below, and many other options are available. Not sure? Your nurse will help you pick.",
   ings=[(FLUID,"Restores hydration"),(("Glutathione","glutathione"),"Powerful antioxidant"),(("Vitamin C","vitamin-c"),"Supports immunity"),(("B-Complex","b-complex"),"Supports metabolism"),(("B12","vitamin-b12"),"Boosts energy"),(("Zinc","zinc"),"Strengthens immunity"),(("Taurine","taurine"),"Reduces muscle fatigue"),(("Biotin","biotin"),"Healthy hair + nails"),(("L-Carnitine","l-carnitine"),"Fuels muscle energy"),(("Amino Blend","amino-blend"),"Rebuilds muscle tissue"),(("NAD+","nad-plus"),"Cellular energy + focus"),(("Magnesium","magnesium"),"Eases muscle tension")],
@@ -198,6 +199,64 @@ AREAS = [
   near=["palm-beach-fl","north-palm-beach-fl","palm-beach-gardens-fl"]),
 ]
 AREA = {a["slug"]: a for a in AREAS}
+
+# Per-town local detail: neighborhoods/landmarks, a local scene, top drips with a local reason, and town-specific FAQs.
+LOCAL = {
+ "jupiter-fl": dict(
+  hoods=["Abacoa","Jupiter Farms","Admirals Cove","Jonathan's Landing","Jupiter Inlet","Harbourside Place area","Egret Landing","Jupiter Country Club"],
+  scene="Life in Jupiter happens outside: fishing and boating out of the inlet, beach days, golf, and spring training crowds every February and March. Long days in the sun and heat are when dehydration sneaks up on people, and that's when many of our Jupiter calls come in. Because Jupiter is our home base, we know the roads, the gated-community entry routines and the condo parking, which keeps visits smooth.",
+  picks=[("recover","After a long day on the water, a fishing tournament or a round in the heat."),("get-right","When flu or a stomach bug hits the house and nobody wants to drive."),("travel-defense","For spring training visitors and family flying in or heading home.")],
+  faqs=[("Do you offer same-day IV therapy in Jupiter?","Often, yes. Jupiter is our home base, so same-day visits are frequently possible. Text us your address and we'll give you the soonest time."),
+        ("Can you come to a vacation rental or hotel in Jupiter?","Yes. We visit hotels, short-term rentals and condos throughout Jupiter, which is popular with spring training visitors and families staying near the beach.")]),
+ "palm-beach-fl": dict(
+  hoods=["North End","Estate Section","Worth Avenue area","Royal Poinciana Way","Mid-Town","Phipps Ocean Park area","South Ocean Boulevard condos"],
+  scene="Palm Beach's calendar is busy, especially in season from roughly November through April: charity galas, dinners, guests flying in, and long nights followed by early mornings. Clients here value privacy and convenience, so your nurse comes to the house, condo or hotel suite and keeps the visit quiet and efficient.",
+  picks=[("glow","Before a gala, wedding or photo-ready event."),("travel-defense","When you or your guests arrive for the season, or before the flight north."),("optimized-meyers","For a full reset during a packed social calendar.")],
+  faqs=[("Can you treat house guests in Palm Beach?","Yes. We can treat everyone in the household who is 10 or older in one visit, including visiting family and guests. Each person gets their own health screening."),
+        ("Do you visit hotels and resorts on Palm Beach?","Yes. Your nurse can come to your hotel room or suite. Text us the property and room details when you book.")]),
+ "tequesta-fl": dict(
+  hoods=["Tequesta Country Club","Coral Cove Park area","Loxahatchee River neighborhoods","Village Center","Tequesta Drive corridor","Turtle Creek"],
+  scene="Tequesta is quiet and residential, with many families and full-time residents along the Loxahatchee River and close to the beach at Coral Cove. Most Tequesta visits are to homes: a parent down with the flu, kids home sick from school, or someone recovering after a long week. Being right next to Jupiter means we can usually reach you quickly.",
+  picks=[("get-right","When illness knocks out the household and you'd rather not load sick kids into the car."),("foundational-meyers","When you feel something coming on and want to get ahead of it."),("recover","After paddling, boating or a hard workout in the heat.")],
+  faqs=[("Can you treat kids in Tequesta?","We treat ages 10 and older. A parent or guardian should be present for minors, and every person gets a health screening first."),
+        ("Is Tequesta inside your regular service area?","Yes. Tequesta borders our Jupiter home base and is part of our regular service area.")]),
+ "juno-beach-fl": dict(
+  hoods=["Oceanfront condos on A1A","Juno Beach Pier area","Loggerhead Park area","Ocean Drive","Universe Boulevard","Seminole Avenue"],
+  scene="Juno Beach is a small oceanfront town with a lot of condos, seasonal residents and vacation rentals. Visitors arrive tired from travel; residents spend long hours on the beach and pier in strong sun. A nurse can set up right in your condo, so you never have to give up an ocean view for a waiting room.",
+  picks=[("travel-defense","On arrival for a beach vacation, or before flying home."),("recover","After a long day in the sun, a beach run or a fishing trip off the pier."),("glow","Hydrated, rested-looking skin for beach photos and events.")],
+  faqs=[("Can you come to my oceanfront condo in Juno Beach?","Yes. Let us know the building name, unit number and any parking or check-in instructions when you text, and your nurse will come right to your unit."),
+        ("Do visitors staying in Juno Beach rentals book IVs?","Yes. Many visitors book Travel Defense on arrival or Recover after a long beach day. We come to the rental.")]),
+ "palm-beach-gardens-fl": dict(
+  hoods=["PGA National","BallenIsles","Mirasol","Old Palm","Frenchman's Creek","Downtown at the Gardens area","Gardens Mall area","Evergrene"],
+  scene="Palm Beach Gardens mixes busy professionals, golfers, tennis players and gated communities. Our Gardens clients tend to be pressed for time, so we often treat them at the office between meetings, or at home after a tournament, a big week or a long round at PGA National.",
+  picks=[("optimized-meyers","For busy-season burnout and long workweeks."),("recover","After golf, tennis, pickleball or a hard training block."),("glow","Before galas, client events and photo-ready occasions.")],
+  faqs=[("Can I get an IV at my office in Palm Beach Gardens?","Yes. Your nurse can come to your office. A drip takes about 45 to 60 minutes, so many people take calls or answer email while it runs."),
+        ("Can you get into gated communities in Palm Beach Gardens?","Yes. Add your nurse to your gate list or share the gate instructions when you book, and we'll come straight to your door.")]),
+ "north-palm-beach-fl": dict(
+  hoods=["Lost Tree Village","Old Port Cove","Lakeside","Country Club area","Prosperity Harbor","US-1 corridor"],
+  scene="North Palm Beach sits between the Intracoastal and the ocean, with marinas, waterfront homes and condos and close access to MacArthur Beach State Park. It's a community of full-time residents and seasonal homeowners. Most of our visits here are to people who are sick and want to skip urgent care, or households who want everyone treated at once.",
+  picks=[("get-right","When you're too sick for a waiting room."),("foundational-meyers","When you're feeling run-down and want broad support."),("travel-defense","For seasonal residents arriving or heading north.")],
+  faqs=[("Do you come to waterfront homes and marinas in North Palm Beach?","We come to homes, condos and offices throughout North Palm Beach. Text us the address and any access instructions when you book."),
+        ("Can you treat seasonal residents in North Palm Beach?","Yes. Many seasonal residents book Travel Defense when they arrive or before they head north for the summer.")]),
+ "hobe-sound-fl": dict(
+  hoods=["Jupiter Island","Banner Lake","Hobe Sound village","Heritage Ridge","Seabranch","Pine Ridge"],
+  scene="Hobe Sound is a quiet Treasure Coast community in Martin County, close to Jonathan Dickinson State Park and the Hobe Sound National Wildlife Refuge. It's a short drive north of our Jupiter base, so Hobe Sound residents don't have to drive to Jupiter or Stuart for an IV when they're feeling awful.",
+  picks=[("foundational-meyers","A well-rounded first drip when you're run-down."),("recover","After kayaking, hiking or fishing in the heat."),("get-right","For flu, stomach bugs and the worst days.")],
+  faqs=[("Do you cover Jupiter Island?","Yes. We come to homes on Jupiter Island as part of our Hobe Sound visits. Text us the address and access instructions."),
+        ("Is Hobe Sound in Palm Beach County?","No, Hobe Sound is in Martin County on the Treasure Coast. It's just north of Tequesta and Jupiter, and part of our service area.")]),
+ "stuart-fl": dict(
+  hoods=["Downtown Stuart","Sewall's Point","Hutchinson Island","Rio","Port Salerno","Palm City"],
+  scene="Stuart, the seat of Martin County, is built around the St. Lucie River and Indian River Lagoon, with a lively downtown, marinas and a strong boating and sport-fishing culture. It sits at the northern edge of our regular service area, so a little scheduling notice helps us reach you at the time you want.",
+  picks=[("recover","After a day of boating, fishing or a long run on the Hutchinson Island causeways."),("get-right","For flu, stomach bugs and dehydration."),("optimized-meyers","When you need a deeper reset.")],
+  faqs=[("Do you come to Palm City, Sewall's Point or Hutchinson Island?","Often, yes. These neighbor Stuart, and we can usually come. Text us your address and we'll confirm."),
+        ("How far ahead should I book in Stuart?","Same-day visits can be possible, but because Stuart is at the northern edge of our area, booking a few hours to a day ahead is the best way to get the time you want.")]),
+ "west-palm-beach-fl": dict(
+  hoods=["Downtown and Clematis Street","Rosemary Square","Flamingo Park","El Cid","Northwood","Palm Beach Lakes","Flagler Drive condos","Near PBI airport"],
+  scene="West Palm Beach is the business and cultural hub of the county, home to Palm Beach International Airport, the Kravis Center, downtown offices and a growing number of hotels and high-rise condos. Business travelers and visitors book us at their hotels, and residents book us when they're too sick to sit in an emergency room or urgent care waiting room.",
+  picks=[("travel-defense","For business travelers and visitors flying in or out of PBI."),("get-right","When you're too sick for an urgent care waiting room."),("optimized-meyers","After long workweeks or a demanding stretch.")],
+  faqs=[("Can you come to my downtown West Palm Beach hotel?","Yes. Your nurse can come to your hotel room. Share the hotel name and room number when you book."),
+        ("Do you treat people flying in or out of PBI?","Yes. Many travelers book Travel Defense at their hotel or home the day they arrive or before an early flight out of Palm Beach International.")]),
+}
 
 def town_list(areas=None):
     names = [a["city"] for a in (areas or AREAS)]
@@ -309,6 +368,56 @@ GUIDES = [
 <p>Every drip starts with 1 liter of <a href="/ingredients/#lactated-ringers-normal-saline">Lactated Ringer's or normal saline</a>. These are sterile solutions with electrolytes that closely match your body's own fluids. See our <a href="/ingredients/">ingredient guide</a> for everything else we add."""),
 ]
 
+# ---------------------------------------------------------------- extra depth per page (prose + page-specific FAQs)
+# Injected before each page's closing CTA; FAQs are merged into the page's FAQPage schema.
+EXTRA = {
+ "iv-menu/": dict(title="How do I choose the right IV drip?", prose="""<p>Start with how you feel today. If you're sick, the drips in the <b>Feel better when I'm sick</b> filter are built for that. If you're worn down after a hard week or workout, look at <b>Recover + recharge</b>. Getting ready for an event? <b>Glow</b>. Want broad, everyday support? <b>Foundational Meyers</b>.</p>
+<p>You don't have to get it exactly right. Text us what's going on and your nurse confirms the best drip at your visit, adjusting add-ins to your symptoms and health history.</p>""",
+  faqs=[("Which IV drip is best when I have the flu?","For flu, aches and chills we usually individualize treatment: IV fluids plus, when appropriate, medication for aches or fever. For the worst days, Get Right ($435) is our everything bag."),
+        ("Which IV drip is best for energy?","Optimized Meyers ($350) and Foundational Meyers ($245) include B12 and B-complex. NAD+ can be added to any drip for $50 for cellular energy and focus."),
+        ("Which IV drip is best for a hangover?","Most people choose Get Right, which rehydrates you with a full liter of fluids and can include anti-nausea medication when appropriate after your nurse's assessment."),
+        ("What's the most popular drip?","Foundational Meyers ($245), our signature drip for immune support and hydration.")]),
+ "ingredients/": dict(title="Common ingredient questions", prose="", faqs=[
+        ("What is glutathione good for?","Glutathione is a naturally occurring antioxidant that helps protect cells from oxidative stress. It's popular in wellness and beauty drips for its association with a brighter-looking complexion. It's in our Meyers, Travel Defense, Glow and Get Right drips."),
+        ("What does an NAD+ IV do?","NAD+ is a coenzyme found in every cell that's involved in energy production. Clients add it for energy and focus. You can add NAD+ to any of our drips for $50."),
+        ("What's the difference between Lactated Ringer's and normal saline?","Normal saline is salt and water. Lactated Ringer's is a balanced electrolyte solution with sodium, potassium, calcium and lactate. Both rehydrate you; your nurse chooses based on your needs."),
+        ("Are IV vitamins better than oral supplements?","IV delivery bypasses the digestive system, so nutrients go straight into the bloodstream. That's most helpful when you're dehydrated, nauseated or want fluids too. Oral supplements are fine for everyday maintenance.")]),
+ "how-it-works/": dict(title="Before, during and after your drip", prose="""<h3>Before your nurse arrives</h3><ul><li>Drink a glass of water if you can; it makes veins easier to find.</li><li>Have a list of your medications and allergies ready.</li><li>Pick a comfortable spot to sit or lie down, and wear sleeves that roll up.</li><li>If you're in a gated community, condo or hotel, share access instructions when you book.</li></ul>
+<h3>During the drip</h3><p>Your nurse screens you, places a small IV, and monitors you while 1 liter of fluids and your add-ins run. Most people watch TV, work, or nap.</p>
+<h3>After the drip</h3><p>Your nurse removes the IV and cleans up. Expect to use the bathroom more for a few hours. Contact your doctor if redness, swelling or pain at the IV site gets worse.</p>""",
+  faqs=[("Do I need to do anything to prepare for an at-home IV?","Drink some water if you can, have your medication and allergy list ready, and choose a comfortable place to sit. That's it."),
+        ("Can I work or sleep during my IV?","Yes. Many people take calls, answer email or nap while the drip runs.")]),
+ "group-iv-therapy/": dict(title="Group visit planning checklist", prose="""<ul><li><b>Headcount:</b> how many people (ages 10+), so your nurse brings enough supplies.</li><li><b>Drips:</b> what each person wants, or let your nurse help each person choose.</li><li><b>Space:</b> a room with enough seating where everyone can relax for about an hour.</li><li><b>Timing:</b> for weddings and events, book one to three days ahead of the big day if you can.</li><li><b>Access:</b> gate codes, hotel room numbers or rental check-in details.</li></ul>""",
+  faqs=[("How far ahead should I book a group IV?","As early as you can, especially for weddings and weekends. Text us the date, location and headcount and we'll confirm availability."),
+        ("Is there a minimum number of people for a group visit?","No. A group can be as small as two people in the same household.")]),
+ "about/": dict(title="Why we built a mobile IV service", prose="""<p>Most IV clinics ask you to drive across town, check in, and sit in a chair next to other people. That's a lot to ask when you have the flu, a stomach bug, or you're simply exhausted. We built Optimized Performance &amp; Wellness around the opposite idea: <b>the care comes to you</b>, delivered by licensed nurses with emergency-room experience, with a health screening before every drip.</p>
+<p>Today we serve homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast, from Stuart and Hobe Sound in the north to Palm Beach and West Palm Beach in the south. See every <a href="/service-areas/">service area</a>.</p>""",
+  faqs=[("Where is Optimized Performance & Wellness based?","We're based in Jupiter, Florida, and serve Palm Beach County and the Treasure Coast."),
+        ("Are your nurses licensed?","Yes. Every IV is given by a licensed registered nurse, and our nurses are overseen by a medical director."),
+        ("Do you offer telehealth?","Yes. Your visit can be upgraded to a telehealth call with our primary care provider. Telehealth visits are available to schedule for a fee.")]),
+ "contact/": dict(title="Booking questions", prose="", faqs=[
+        ("What's the fastest way to book an IV?",f"Text {PHONE1}. A real person replies fast and books the soonest available time."),
+        ("What if my text or call doesn't go through?",f"Reach us at either number: {PHONE1} or {PHONE2}. If one isn't going through, try the other, or email {EMAIL}."),
+        ("Can I book for several people at once?","Yes. Tell us how many people (ages 10 and older) when you text so your nurse brings enough for everyone.")]),
+ "service-areas/": dict(title="Service area questions", prose="""<p>We're based in Jupiter and travel throughout <b>Palm Beach County</b> (Jupiter, Palm Beach, Tequesta, Juno Beach, Palm Beach Gardens, North Palm Beach and West Palm Beach) and north into <b>Martin County</b> on the Treasure Coast (Hobe Sound and Stuart). Each town page above covers the neighborhoods we visit and what clients there book most.</p>""",
+  faqs=[("What areas does Optimized Performance & Wellness serve?",f"We serve {TOWNS}, Florida, at homes, offices, hotels and rentals."),
+        ("Do you travel outside the listed towns?","Often, yes. Text us your address and we'll let you know. We'll likely still come."),
+        ("Do you serve Martin County?","Yes. We serve Hobe Sound and Stuart in Martin County, along with nearby communities like Jupiter Island and Palm City.")]),
+ "guides/": dict(title="Quick answers from our guides", prose="", faqs=[]),
+}
+GUIDE_Q = {"mobile-iv-therapy-cost": "How much does mobile IV therapy cost in Palm Beach County?",
+           "what-to-expect-at-home-iv": "What happens during an at-home IV visit?",
+           "iv-therapy-when-sick": "Does IV therapy help when you're sick?",
+           "iv-hydration-vs-drinking-water": "Is IV hydration better than drinking water?"}
+GUIDE_FAQS = {
+ "mobile-iv-therapy-cost": [("What's the cheapest mobile IV?","Your Call starts at $150: 1 liter of IV fluids plus any three add-ins."),("Is there an extra charge for NAD+?","Yes. NAD+ can be added to any drip for $50.")],
+ "what-to-expect-at-home-iv": [("How long does an at-home IV take?","About 45 to 60 minutes from setup to finish."),("Does an IV hurt?","Just a quick pinch when the IV goes in. After that most people barely notice it.")],
+ "iv-therapy-when-sick": [("Can IV therapy cure the flu?","No. IV fluids support your recovery by rehydrating you, but they don't cure the flu or any illness."),("Can I get an IV for a stomach bug?","Yes, when your nurse's screening shows it's appropriate. IV fluids with anti-nausea medication, when appropriate, can help when you can't keep fluids down.")],
+ "iv-hydration-vs-drinking-water": [("How much fluid is in an IV bag?","Our drips use 1 liter of IV fluid, about 34 ounces, delivered over 45 to 60 minutes."),("How do I know if I'm dehydrated?","Common signs include thirst, dark urine, dry mouth, headache, fatigue and dizziness. Severe dehydration, especially in children, needs medical care right away.")],
+}
+
+EXTRA["guides/"]["faqs"] = [(GUIDE_Q[g["slug"]], g["answer"] + f' <a href="/guides/{g["slug"]}/">Read the guide</a>.') for g in GUIDES]
+
 # ---------------------------------------------------------------- templating
 NAV_DRIPS = "".join(f'<a href="/iv-menu/{d["slug"]}/">{e(d["name"])} <span>${d["price"]}</span></a>' for d in DRIPS)
 NAV_AREAS = "".join(f'<a href="/service-areas/{a["slug"]}/">{e(a["city"])}, FL</a>' for a in AREAS)
@@ -343,7 +452,7 @@ def footer():
   <div><h4>Service areas</h4><ul>{areas}</ul></div>
   <div><h4>Learn</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/ingredients/">Ingredient guide</a></li><li><a href="/group-iv-therapy/">Group + event IVs</a></li><li><a href="/safety/">Safety + screening</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About us</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact + booking</a></li></ul></div>
 </div>
-<div class="fb">© 2026 {e(NAME)}. IV therapy is not intended to diagnose, treat, cure or prevent any disease and is not a substitute for care from your doctor. All treatments require a health screening. Prices subject to change. In an emergency, call 911.</div>
+<div class="fb">Last updated {UPDATED_H}. © 2026 {e(NAME)}. IV therapy is not intended to diagnose, treat, cure or prevent any disease and is not a substitute for care from your doctor. All treatments require a health screening. Prices subject to change. In an emergency, call 911.</div>
 </div></footer>
 <div class="mbar"><a class="btn btn-p" href="{sms("Hi! I'd like to book an IV.")}">{ic("chat",18)}Text us</a><a class="btn btn-o" href="tel:{PHONE1_T}">{ic("phone",18)}Call</a></div>'''
 
@@ -442,6 +551,19 @@ def og_spec(path):
 PAGES = []
 def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website", noindex=False):
     url = BASE + "/" + path
+    ex = EXTRA.get(path)
+    gslug = path.split("/")[1] if path.startswith("guides/") and path.count("/") == 2 else None
+    if gslug: ex = dict(title=None, prose="", faqs=GUIDE_FAQS.get(gslug, []))
+    if ex and (ex["prose"] or ex["faqs"]):
+        hd = f'<h2>{e(ex["title"])}</h2>' if ex.get("title") else '<h2>Frequently asked questions</h2>'
+        block = f'<section class="sec"><div class="w wn"><div class="prose">{hd}{ex["prose"]}</div>{faq_html(ex["faqs"]) if ex["faqs"] else ""}</div></section>\n'
+        marker = '<section class="sec tight"><div class="w"><div class="cta'
+        body = body.replace(marker, block + marker, 1) if marker in body else body + block
+        if ex["faqs"]:
+            ld = list(ld or [])
+            fq = next((x for x in ld if x.get("@type") == "FAQPage"), None)
+            if fq: fq["mainEntity"] += faq_ld(ex["faqs"], url)["mainEntity"]
+            else: ld.append(faq_ld(ex["faqs"], url))
     key = og_key(path)
     if not noindex:
         h, sub, pill = og_spec(path)
@@ -508,7 +630,7 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
     if not noindex: PAGES.append(path)
 
 def phero(cr, h1, lead, extra="", side=""):
-    inner = f'{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}'
+    inner = f'{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}<p class="updated">Last updated {UPDATED_H}</p>'
     if side:
         return f'<header class="phero"><div class="w phero-g"><div>{inner}</div>{side}</div></header>'
     return f'<header class="phero"><div class="w">{inner}</div></header>'
@@ -709,6 +831,7 @@ def build_ingredients():
 <section class="sec"><div class="w wn">
  {answer("Every drip starts with 1 liter of Lactated Ringer's or normal saline for hydration. We then add vitamins (C, B12, B-complex, D, biotin), minerals (zinc, magnesium), antioxidants (glutathione) and amino acids (amino blend, L-carnitine, taurine). NAD+ can be added to any drip, and medications for pain, nausea, stomach upset or allergy are optional in Get Right when appropriate.")}
  <div class="areas" style="margin-bottom:36px">{toc}</div>
+ <h2 style="font-size:28px;margin-bottom:20px">Ingredients A to Z</h2>
  <div class="ingl">{items}</div>
  <p class="fine" style="margin-top:28px">This guide is general information, not medical advice. Your nurse reviews your health history, medications and allergies before every drip. IV therapy is not intended to diagnose, treat, cure or prevent any disease.</p>
 </div></section>
@@ -776,10 +899,11 @@ def build_group():
 # ================================================================ SERVICE AREAS
 def build_areas():
     cr = [("Home","/"),("Service areas","/service-areas/")]
-    tiles = "".join(f'<a class="tile rv" href="/service-areas/{a["slug"]}/"><div class="ic">{ic("pin")}</div><h3>{e(a["city"])}, FL</h3><p>{e(a["county"])}</p></a>' for a in AREAS)
+    tiles = "".join(f'<a class="tile rv" href="/service-areas/{a["slug"]}/"><div class="ic">{ic("pin")}</div><h3>{e(a["city"])}, FL</h3><p>{e(a["county"])} · Popular: {", ".join(e(DRIP[sl]["name"]) for sl,_ in LOCAL[a["slug"]]["picks"][:2])}</p></a>' for a in AREAS)
     body = phero(cr, "Mobile IV therapy service areas", "We make house calls to homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast.", BOOK_BTNS) + f'''
 <section class="sec"><div class="w">
  {answer(f"Optimized Performance &amp; Wellness provides mobile IV therapy in {PBC_TOWNS} in Palm Beach County, and {MARTIN_TOWNS} in Martin County. Don't see your town? Text us, we'll likely still come.", "Where we go")}
+ <h2 style="font-size:28px;margin-bottom:20px">Towns we serve</h2>
  <div class="g3">{tiles}</div>
  <div class="note" style="margin-top:28px">Don't see your town? <a href="{sms("Hi! Do you come to my area?")}">Text us your address</a>. We'll likely still come.</div>
 </div></section>
@@ -793,26 +917,29 @@ def build_areas():
     for a in AREAS:
         cr = [("Home","/"),("Service areas","/service-areas/"),(f'{a["city"]}, FL', f'/service-areas/{a["slug"]}/')]
         c = e(a["city"])
-        faqs = [(f"Do you offer mobile IV therapy in {a['city']}, FL?", f"Yes. A licensed nurse from {NAME} comes to homes, offices, hotels and rentals in {a['city']}. Text {PHONE1} with your drip and address to book."),
-                (f"How much is an at-home IV in {a['city']}?", "Drips range from $150 (Your Call) to $435 (Get Right), and NAD+ can be added to any drip for $50. Prices subject to change due to market fluctuations."),
-                (f"How fast can a nurse get to me in {a['city']}?", "Text us your address and we'll lock in the soonest available time. A drip takes about 45 to 60 minutes once your nurse arrives."),
-                ("Can you treat my whole family?", "Yes, we treat ages 10 and older. Let us know how many people when you text so your nurse brings enough for everyone.")]
+        L = LOCAL[a["slug"]]
+        faqs = [(f"Do you offer mobile IV therapy in {a['city']}, FL?", f"Yes. A licensed nurse from {NAME} comes to homes, offices, hotels and rentals in {a['city']}. Text {PHONE1} with your drip and address to book. Drips cost $150 to $435.")] + L["faqs"]
         near = "".join(f'<a href="/service-areas/{n}/">{e(AREA[n]["city"])}</a>' for n in a["near"])
-        picks = [DRIP["get-right"], DRIP["foundational-meyers"], DRIP["recover"]]
+        hoods = "".join(f"<li>{e(h)}</li>" for h in L["hoods"])
+        picks = "".join(f'<li><a href="/iv-menu/{sl}/">{e(DRIP[sl]["name"])}</a><span><b>${DRIP[sl]["price"]}</b> · {e(why)}</span></li>' for sl, why in L["picks"])
+        top = ", ".join(DRIP[sl]["name"] for sl,_ in L["picks"])
         body = phero(cr, f"Mobile IV therapy in {c}, FL", f"A licensed nurse brings IV hydration and vitamin drips to your home, office or hotel in {c}. No waiting room, no driving sick. Drips from $150.", f'<div class="btns"><a class="btn btn-p" href="{sms("Hi! I would like to book an IV in " + a["city"] + ".")}">{ic("chat",18)}Text {PHONE1}</a><a class="btn btn-o" href="/iv-menu/">See the IV menu</a></div>') + f'''
 <section class="sec"><div class="w layout"><article>
- {answer(f"{e(NAME)} offers mobile IV therapy in {c}, FL ({e(a['county'])}). A licensed nurse comes to your home, office, hotel or rental, does a health screening, and gives IV hydration and vitamin drips in 45 to 60 minutes. Drips cost $150 to $435. Book by texting {PHONE1}.")}
+ {answer(f"{e(NAME)} offers mobile IV therapy in {c}, FL ({e(a['county'])}). A licensed nurse comes to you, does a health screening, and gives a drip in 45 to 60 minutes. Popular choices in {c} are {e(top)}. Drips cost $150 to $435; book by texting {PHONE1}.")}
  <div class="prose">
  <p>{e(a["intro"])}</p>
  {a["local"]}
- <h2>Where we visit in {c}</h2>
- <p>{e(a["places"])}.</p>
- <h2>Popular drips in {c}</h2>
+ <h2>What's it like getting an IV at home in {c}?</h2>
+ <p>{e(L["scene"])}</p>
+ <h2>Which drips do {c} clients book most?</h2>
  </div>
- <div class="cards">{"".join(drip_card(d) for d in picks)}</div>
- <p style="margin-top:18px"><a class="tlink" href="/iv-menu/">See all 7 drips + prices</a></p>
- <div class="prose" style="margin-top:36px"><h2>How it works in {c}</h2>
- <ol><li><b>Text us</b> your drip and {c} address at <a href="sms:{PHONE1_T}">{PHONE1}</a> or <a href="sms:{PHONE2_T}">{PHONE2}</a>.</li><li><b>Your nurse arrives</b> and does a quick health screening.</li><li><b>Relax for 45 to 60 minutes.</b> We clean up, you get back to your life.</li></ol>
+ <ul class="drip-ing">{picks}</ul>
+ <p style="margin-top:14px"><a class="tlink" href="/iv-menu/">Compare all 7 drips + prices</a></p>
+ <div class="prose" style="margin-top:36px">
+ <h2>Which {c} neighborhoods do you serve?</h2>
+ <p>{e(a["places"])}, including:</p>
+ <ul class="cols">{hoods}</ul>
+ <p>Not on the list? <a href="{sms("Hi! Do you come to my address in " + a["city"] + "?")}">Text us your address</a> and we'll confirm.</p>
  <h2>{c} IV therapy FAQ</h2></div>
  {faq_html(faqs)}
  <div class="warn" style="margin-top:28px">{ic("alert",24).replace('<svg','<svg class="ic"')}<div><b>IV hydration isn't emergency care.</b> For trouble breathing, chest pain, confusion, a fever that won't come down, or severe dehydration in a child, call your doctor or 911.</div></div>
@@ -901,6 +1028,7 @@ def build_contact():
     body = phero(cr, "Book your IV", "Booking is a quick text. Send your drip (or how you're feeling), how many people and your address, and we'll lock in the soonest time.") + f'''
 <section class="sec"><div class="w">
  {answer(f"Book mobile IV therapy by texting {PHONE1} or {PHONE2}. You can also call either number or email {EMAIL}. Reach us at either number. If one isn't going through, try the other.", "How to book")}
+ <h2 style="font-size:28px;margin-bottom:20px">Ways to book</h2>
  <div class="g3">
   <a class="tile" href="{sms("Hi! I would like to book an IV.")}"><div class="ic">{ic("chat")}</div><h3>Text (fastest)</h3><p>{PHONE1}<br>{PHONE2}</p></a>
   <a class="tile" href="tel:{PHONE1_T}"><div class="ic">{ic("phone")}</div><h3>Call</h3><p>{PHONE1}<br>{PHONE2}</p></a>
