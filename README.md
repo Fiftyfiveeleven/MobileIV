@@ -36,7 +36,7 @@ to refresh an old preview).
 - /ingredients/            Ingredient glossary (DefinedTerm schema)
 - /how-it-works/           HowTo schema
 - /group-iv-therapy/       Bridal parties, households, teams
-- /service-areas/ + 8 town pages
+- /service-areas/ + 9 town pages
 - /about/  /safety/  /faq/  /contact/
 - /guides/ + 4 articles (Article schema)
 - /404.html               Custom not-found page (Vercel serves it automatically, noindex)

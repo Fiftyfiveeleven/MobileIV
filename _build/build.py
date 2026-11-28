@@ -65,7 +65,7 @@ DRIPS = [
   body="""<p>Airports, flights and long travel days are dehydrating, and they put you around a lot of people. Travel Defense pairs a full liter of IV fluids with a boosted dose of vitamin C, glutathione, zinc and vitamin D (or a basic add-in of your choice).</p>
 <p>Many clients book it the day before they leave or the day they get home. Visitors staying in Jupiter and Palm Beach County rentals and hotels also book it on arrival. We'll come to wherever you're staying.</p>""",
   faqs=[("When should I get an IV before travel?","Most people book Travel Defense within a day or two before departure, or right after they get home. Text us your dates and we'll find a time that works."),
-        ("Can you come to my hotel or vacation rental?","Yes. Our nurses visit homes, offices, hotels and rentals across northern Palm Beach County and the Treasure Coast.")]),
+        ("Can you come to my hotel or vacation rental?","Yes. Our nurses visit homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast.")]),
  dict(slug="recover", name="Recover", price=235, tag="Bouncing back", popular=False, goals="recover",
   short="After an illness, a tough week or a hard workout. Rehydrate and replenish so your body can recover.",
   ings=[(FLUID,"Rehydrates tired muscles"),(("Amino Blend","amino-blend"),"Rebuilds muscle tissue"),(("L-Carnitine","l-carnitine"),"Fuels muscle energy"),(("Taurine","taurine"),"Reduces muscle fatigue")],
@@ -156,6 +156,11 @@ AREAS = [
   local="<p>We see Jupiter clients for everything from flu and stomach bugs to post-workout recovery, boat-day dehydration and pre-event Glow drips. Because we're based here, same-day visits are often possible. Text us and we'll give you the soonest time.</p>",
   places="Homes, condos, offices, hotels and vacation rentals throughout Jupiter, including Abacoa, Jupiter Farms and the Jupiter Inlet area",
   near=["tequesta-fl","juno-beach-fl","palm-beach-gardens-fl"]),
+ dict(slug="palm-beach-fl", city="Palm Beach", county="Palm Beach County",
+  intro="We bring mobile IV therapy to the Town of Palm Beach, from oceanfront estates and condos to hotels and resorts. A licensed nurse comes to you, so you never have to leave the island to feel better.",
+  local="<p>Palm Beach residents and their guests book Glow before galas and events, Travel Defense when arriving for the season, and Get Right or Recover when illness or a demanding week catches up with them. We can treat the whole household, including visiting family and house guests, in one discreet visit at home.</p>",
+  places="Estates, homes, condos, hotels and resorts across the island of Palm Beach",
+  near=["west-palm-beach-fl","north-palm-beach-fl","palm-beach-gardens-fl"]),
  dict(slug="tequesta-fl", city="Tequesta", county="Palm Beach County",
   intro="Tequesta sits right next door to our Jupiter home base, so a licensed nurse can usually reach you quickly. We bring IV hydration and vitamin drips to homes, condos and offices across the village.",
   local="<p>Whether you're down with something and don't want to drive, recovering after a long day on the water, or getting a household of family visitors through flu season, we can treat everyone in one visit right at home.</p>",
@@ -190,9 +195,16 @@ AREAS = [
   intro="We bring mobile IV therapy to West Palm Beach homes, offices and hotels. A licensed nurse delivers IV hydration and vitamin drips wherever you are.",
   local="<p>West Palm Beach is the southern end of our regular service area. Business travelers and visitors often book Travel Defense or Get Right at their hotel, and residents book us when they're too sick to sit in a waiting room. Text your address and we'll confirm the soonest time.</p>",
   places="Homes, condos, offices and hotels across West Palm Beach",
-  near=["north-palm-beach-fl","palm-beach-gardens-fl","juno-beach-fl"]),
+  near=["palm-beach-fl","north-palm-beach-fl","palm-beach-gardens-fl"]),
 ]
 AREA = {a["slug"]: a for a in AREAS}
+
+def town_list(areas=None):
+    names = [a["city"] for a in (areas or AREAS)]
+    return ", ".join(names[:-1]) + " and " + names[-1]
+TOWNS = town_list()
+PBC_TOWNS = town_list([a for a in AREAS if a["county"] == "Palm Beach County"])
+MARTIN_TOWNS = town_list([a for a in AREAS if a["county"] == "Martin County"])
 
 # ---------------------------------------------------------------- content: FAQ
 FAQ = [
@@ -205,7 +217,7 @@ FAQ = [
  ("Booking + visits", [
   ("How do I book?",f"Text us at {PHONE1} or {PHONE2} with the drip you want (or how you're feeling) and your address. A real person replies and locks in the soonest time."),
   ("How long does a drip take?","About 45 to 60 minutes from setup to finish."),
-  ("Where do you go?","Homes, offices, hotels and rentals across northern Palm Beach County and the Treasure Coast: Jupiter, Tequesta, Juno Beach, Palm Beach Gardens, North Palm Beach, Hobe Sound, Stuart and West Palm Beach. Don't see your town? Text us, we'll likely still come."),
+  ("Where do you go?",f"Homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast: {TOWNS}. Don't see your town? Text us, we'll likely still come."),
   ("Can you treat the whole family?","Yes, we treat ages 10 and older. Let us know how many people when you text so your nurse brings enough for everyone."),
   ("Does it hurt?","Just a quick pinch when the IV goes in. After that most people barely notice it."),
   ("What should I do before my nurse arrives?","Drink some water if you can, have a comfortable place to sit or lie down, and have a list of your medications and allergies handy. Wear a top with sleeves that roll up easily."),
@@ -593,7 +605,7 @@ def build_home():
 </div></section>
 
 <section class="sec bg-foam" id="areas"><div class="w g2">
- <div><span class="kick">Service area</span><h2>We make house calls.</h2><p class="sub">Homes, offices, hotels and rentals across northern Palm Beach County and the Treasure Coast.</p><p>Don't see your town? <a href="{sms("Hi! Do you come to my area?")}">Text us</a>, we'll likely still come.</p></div>
+ <div><span class="kick">Service area</span><h2>We make house calls.</h2><p class="sub">Homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast.</p><p>Don't see your town? <a href="{sms("Hi! Do you come to my area?")}">Text us</a>, we'll likely still come.</p></div>
  <div><div class="areas">{areas}</div><p style="margin-top:22px"><a class="tlink" href="/service-areas/">Explore service areas</a></p></div>
 </div></section>
 
@@ -721,7 +733,7 @@ def build_how():
  </div>
 </div></section>
 <section class="sec bg-foam"><div class="w g2">
- <div><span class="kick">Where we go</span><h2>Anywhere you're comfortable.</h2><p class="sub">Homes, offices, hotels and rentals across northern Palm Beach County and the Treasure Coast.</p></div>
+ <div><span class="kick">Where we go</span><h2>Anywhere you're comfortable.</h2><p class="sub">Homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast.</p></div>
  <div class="g2" style="gap:16px">
   <div class="tile">{'<div class="ic">'+ic("home")+'</div>'}<h3>Home</h3><p>Stay on your couch or in bed.</p></div>
   <div class="tile">{'<div class="ic">'+ic("users")+'</div>'}<h3>Office</h3><p>Get back to work without losing an afternoon.</p></div>
@@ -765,15 +777,15 @@ def build_group():
 def build_areas():
     cr = [("Home","/"),("Service areas","/service-areas/")]
     tiles = "".join(f'<a class="tile rv" href="/service-areas/{a["slug"]}/"><div class="ic">{ic("pin")}</div><h3>{e(a["city"])}, FL</h3><p>{e(a["county"])}</p></a>' for a in AREAS)
-    body = phero(cr, "Mobile IV therapy service areas", "We make house calls to homes, offices, hotels and rentals across northern Palm Beach County and the Treasure Coast.", BOOK_BTNS) + f'''
+    body = phero(cr, "Mobile IV therapy service areas", "We make house calls to homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast.", BOOK_BTNS) + f'''
 <section class="sec"><div class="w">
- {answer("Optimized Performance &amp; Wellness provides mobile IV therapy in Jupiter, Tequesta, Juno Beach, Palm Beach Gardens, North Palm Beach and West Palm Beach in Palm Beach County, and Hobe Sound and Stuart in Martin County. Don't see your town? Text us, we'll likely still come.", "Where we go")}
- <div class="g4">{tiles}</div>
+ {answer(f"Optimized Performance &amp; Wellness provides mobile IV therapy in {PBC_TOWNS} in Palm Beach County, and {MARTIN_TOWNS} in Martin County. Don't see your town? Text us, we'll likely still come.", "Where we go")}
+ <div class="g3">{tiles}</div>
  <div class="note" style="margin-top:28px">Don't see your town? <a href="{sms("Hi! Do you come to my area?")}">Text us your address</a>. We'll likely still come.</div>
 </div></section>
 {cta()}'''
     page("service-areas/", "IV Therapy Service Areas: Jupiter to Stuart, FL",
-         "Mobile IV therapy house calls in Jupiter, Tequesta, Juno Beach, Palm Beach Gardens, North Palm Beach, Hobe Sound, Stuart and West Palm Beach, FL.",
+         f"Mobile IV therapy house calls in {TOWNS}, FL.",
          body, [{"@type": "CollectionPage", "@id": BASE + "/service-areas/#collection", "url": BASE + "/service-areas/", "name": "Mobile IV therapy service areas",
                  "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "url": f'{BASE}/service-areas/{a["slug"]}/', "name": f'Mobile IV therapy in {a["city"]}, FL'} for i,a in enumerate(AREAS)]}}],
          cr)
@@ -818,7 +830,7 @@ def build_about():
     cr = [("Home","/"),("About","/about/")]
     body = phero(cr, "About Optimized Performance &amp; Wellness", "A Jupiter-based mobile IV therapy team of licensed nurses who come to you, so you can feel like yourself again without leaving home.") + f'''
 <section class="sec"><div class="w layout"><article>
- {answer("Optimized Performance &amp; Wellness is a mobile IV therapy provider based in Jupiter, Florida. Licensed registered nurses, overseen by a medical director, bring IV hydration and vitamin drips to homes, offices and hotels across northern Palm Beach County and the Treasure Coast. Every visit starts with a health screening.", "Who we are")}
+ {answer("Optimized Performance &amp; Wellness is a mobile IV therapy provider based in Jupiter, Florida. Licensed registered nurses, overseen by a medical director, bring IV hydration and vitamin drips to homes, offices and hotels across Palm Beach County and the Treasure Coast. Every visit starts with a health screening.", "Who we are")}
  <div class="prose">
  <h2>Our approach</h2>
  <p>Our experienced healthcare team works with you to help you reach your best. Every drip on our menu is a starting point. We customize it to you and your situation, to optimize how you feel today so you can meet your goals and be your best self.</p>
@@ -896,7 +908,7 @@ def build_contact():
  </div>
  <div class="g2" style="margin-top:48px">
   <div class="tile"><h3>What to include in your text</h3><ul class="chk" style="margin-top:14px"><li>The drip you want, or how you're feeling</li><li>How many people</li><li>Your address (home, office, hotel or rental)</li><li>Your preferred time</li></ul></div>
-  <div class="tile"><h3>Service area</h3><p style="margin-bottom:14px">Jupiter, Tequesta, Juno Beach, Palm Beach Gardens, North Palm Beach, Hobe Sound, Stuart and West Palm Beach. Don't see your town? Text us, we'll likely still come.</p><a class="tlink" href="/service-areas/">Service areas</a></div>
+  <div class="tile"><h3>Service area</h3><p style="margin-bottom:14px">{TOWNS}. Don't see your town? Text us, we'll likely still come.</p><a class="tlink" href="/service-areas/">Service areas</a></div>
  </div>
  <p class="fine" style="margin-top:28px">Follow us on <a href="{IG}" rel="noopener">Instagram</a>. In an emergency, call 911.</p>
 </div></section>'''
@@ -966,7 +978,7 @@ def build_extras():
     guides = "\n".join(f'- [{g["title"]}]({BASE}/guides/{g["slug"]}/): {g["short"]}' for g in GUIDES)
     open(os.path.join(ROOT, "llms.txt"), "w").write(f"""# {NAME}
 
-> Mobile IV therapy based in Jupiter, Florida. A licensed registered nurse, overseen by a medical director, brings IV hydration and vitamin drips to homes, offices, hotels and rentals across northern Palm Beach County and the Treasure Coast. Every visit starts with a health screening and takes 45 to 60 minutes. Drips cost $150 to $435. Book by text.
+> Mobile IV therapy based in Jupiter, Florida. A licensed registered nurse, overseen by a medical director, brings IV hydration and vitamin drips to homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast. Every visit starts with a health screening and takes 45 to 60 minutes. Drips cost $150 to $435. Book by text.
 
 - Phone / text: {PHONE1} or {PHONE2}
 - Email: {EMAIL}
