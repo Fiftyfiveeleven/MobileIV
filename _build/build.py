@@ -25,6 +25,15 @@ PHONE1, PHONE1_T = "+1 (561) 503-0046", "+15615030046"
 PHONE2, PHONE2_T = "+1 (561) 312-6570", "+15613126570"
 EMAIL = "optiperfwell@gmail.com"
 IG = "https://instagram.com/OptimizedPerformanceWellness"
+GTM_ID = "GTM-TPPN5MQK"   # Google Tag Manager container (set to "" to turn analytics off)
+GTM_HEAD = (f"""<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+<!-- End Google Tag Manager -->
+""" if GTM_ID else "")
+GTM_BODY = (f"""<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+""" if GTM_ID else "")
 
 e = html.escape
 
@@ -625,6 +634,7 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{GTM_HEAD}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -660,7 +670,7 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
 </head>
 <body>
-{header(cur)}
+{GTM_BODY}{header(cur)}
 <main id="main">
 {body}
 </main>

@@ -33,3 +33,20 @@
     })});
   }
 })();
+
+/* Analytics: send booking-intent clicks to Google Tag Manager's dataLayer.
+   Events: text_click, call_click, email_click, instagram_click */
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href'), name = null;
+    if (/^sms:/i.test(h)) name = 'text_click';
+    else if (/^tel:/i.test(h)) name = 'call_click';
+    else if (/^mailto:/i.test(h)) name = 'email_click';
+    else if (/instagram\.com/i.test(h)) name = 'instagram_click';
+    if (!name) return;
+    var area = a.closest('.mbar') ? 'mobile_bar' : a.closest('nav,.topbar') ? 'header' : a.closest('footer') ? 'footer' : 'page';
+    window.dataLayer.push({event: name, link_url: h.split('?')[0], link_text: (a.textContent || '').trim().slice(0, 80), click_location: area, page_path: location.pathname});
+  }, true);
+})();
