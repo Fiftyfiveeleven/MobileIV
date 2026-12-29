@@ -357,3 +357,15 @@ body:has(.nl.o) .mbar{display:none}
 .prose ul.cols{columns:2;column-gap:32px}
 @media (max-width:560px){.prose ul.cols{columns:1}}
 .updated{font-size:13.5px;color:var(--dim);margin:18px 0 0}
+/* team bios */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:8px 0 40px}
+@media (max-width:760px){.team{grid-template-columns:1fr}}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);scroll-margin-top:110px}
+.person .ph{display:flex;gap:16px;align-items:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.person .av{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--aqua),var(--ocean));color:#fff;font:800 24px var(--d);letter-spacing:.02em;box-shadow:0 8px 20px -8px rgba(30,111,217,.7)}
+.person h3{font-size:23px;margin:0 0 8px}
+.person h3 span{color:var(--ocean);font-weight:700}
+.person .roles{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.person .roles li{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--oceanD);background:var(--pool);padding:5px 10px;border-radius:999px}
+.person .bio p{font-size:16px;line-height:1.7;margin:0 0 12px}
+.person .bio p:last-child{margin:0}

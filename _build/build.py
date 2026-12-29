@@ -265,6 +265,36 @@ TOWNS = town_list()
 PBC_TOWNS = town_list([a for a in AREAS if a["county"] == "Palm Beach County"])
 MARTIN_TOWNS = town_list([a for a in AREAS if a["county"] == "Martin County"])
 
+# ---------------------------------------------------------------- content: team
+TEAM = [
+ dict(id="barry-garland", name="Barry Garland", creds="RN", initials="BG",
+  roles=["Emergency Room Nurse", "Swim Coach", "Wellness Consultant"],
+  bio=["Barry has worked in emergency room nursing since 2008, with experience at JFK Main Hospital and the VA Hospital. Beyond his nursing career, he has a passion for athletics, coaching, and helping people perform at their best.",
+       "As a swim coach with the Jupiter Dragons, Palm Beach Masters Swim Team, and Dwyer High School Swim Team, Barry understands firsthand the importance of hydration, recovery, and maintaining an active lifestyle.",
+       "His emergency medicine background and involvement in competitive swimming bring a unique perspective to wellness care. Barry values personal relationships and believes care should be professional, approachable, and tailored to each individual\u2019s needs."],
+  ld={"jobTitle": "Registered Nurse", "description": "Emergency room nurse since 2008, swim coach and wellness consultant.",
+      "hasOccupation": {"@type": "Occupation", "name": "Emergency Room Nurse"},
+      "knowsAbout": ["Emergency nursing", "IV therapy", "Hydration", "Athletic recovery", "Swim coaching"],
+      "affiliation": [{"@type": "Hospital", "name": "JFK Main Hospital"}, {"@type": "Hospital", "name": "VA Hospital"},
+                      {"@type": "SportsTeam", "name": "Jupiter Dragons"}, {"@type": "SportsTeam", "name": "Palm Beach Masters Swim Team"},
+                      {"@type": "SportsTeam", "name": "Dwyer High School Swim Team"}]}),
+ dict(id="andrew-wood", name="Andrew Wood", creds="RN, BSN", initials="AW",
+  roles=["Emergency Room Nurse", "Wellness Consultant"],
+  bio=["Andrew brings 13 years of emergency room nursing experience, including his work at Palm Beach Gardens Medical Center and the VA Hospital. He earned his Bachelor of Science in Nursing from Chamberlain University and is continuing his education as a nurse practitioner student.",
+       "A Jupiter resident, Andrew enjoys running, traveling, and spending time with his family. His active lifestyle and clinical background have shaped his interest in helping others prioritize their health and wellness.",
+       "Andrew brings a calm, friendly, and experienced approach to every visit, helping clients feel comfortable with the care they receive."],
+  ld={"jobTitle": "Registered Nurse", "description": "Emergency room nurse with 13 years of experience and wellness consultant.",
+      "hasOccupation": {"@type": "Occupation", "name": "Emergency Room Nurse"},
+      "knowsAbout": ["Emergency nursing", "IV therapy", "Hydration", "Wellness"],
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Chamberlain University"},
+      "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Bachelor of Science in Nursing"},
+      "homeLocation": {"@type": "Place", "name": "Jupiter, FL"},
+      "affiliation": [{"@type": "Hospital", "name": "Palm Beach Gardens Medical Center"}, {"@type": "Hospital", "name": "VA Hospital"}]}),
+]
+def person_ld(t):
+    return {"@type": "Person", "@id": f'{BASE}/about/#{t["id"]}', "name": t["name"], "honorificSuffix": t["creds"],
+            "url": f'{BASE}/about/#{t["id"]}', "worksFor": {"@id": BIZ_ID}, **t["ld"]}
+
 # ---------------------------------------------------------------- content: FAQ
 FAQ = [
  ("About IV therapy", [
@@ -282,7 +312,7 @@ FAQ = [
   ("What should I do before my nurse arrives?","Drink some water if you can, have a comfortable place to sit or lie down, and have a list of your medications and allergies handy. Wear a top with sleeves that roll up easily."),
  ]),
  ("Safety + who we are", [
-  ("Who gives the IV?","Every IV is overseen by Barry, our licensed registered nurse. Every visit starts with a health screening to make sure your drip is safe and right for you."),
+  ("Who gives the IV?","Every IV is given by one of our licensed emergency room nurses: <a href=\"/about/#barry-garland\">Barry Garland, RN</a>, in ER nursing since 2008, or <a href=\"/about/#andrew-wood\">Andrew Wood, RN, BSN</a>, with 13 years of ER experience. Every visit starts with a health screening to make sure your drip is safe and right for you."),
   ("Who oversees your treatments?","Our licensed nurses are overseen by a medical director. Telehealth visits with our primary care provider are also available to schedule for a fee."),
   ("Is IV therapy safe?","IV therapy is generally well tolerated when it's given by a licensed professional after a health screening. Your nurse reviews your health history, medications and allergies before every drip and won't proceed if an IV isn't right for you. <a href=\"/safety/\">Read about our safety process</a>."),
   ("Are the Get Right meds required?","No. They're optional and only given when appropriate after your nurse's assessment."),
@@ -393,7 +423,7 @@ EXTRA = {
  "about/": dict(title="Why we built a mobile IV service", prose="""<p>Most IV clinics ask you to drive across town, check in, and sit in a chair next to other people. That's a lot to ask when you have the flu, a stomach bug, or you're simply exhausted. We built Optimized Performance &amp; Wellness around the opposite idea: <b>the care comes to you</b>, delivered by licensed nurses with emergency-room experience, with a health screening before every drip.</p>
 <p>Today we serve homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast, from Stuart and Hobe Sound in the north to Palm Beach and West Palm Beach in the south. See every <a href="/service-areas/">service area</a>.</p>""",
   faqs=[("Where is Optimized Performance & Wellness based?","We're based in Jupiter, Florida, and serve Palm Beach County and the Treasure Coast."),
-        ("Are your nurses licensed?","Yes. Every IV is given by a licensed registered nurse, and our nurses are overseen by a medical director."),
+        ("Are your nurses licensed?","Yes. Every IV is given by a licensed registered nurse with emergency room experience, and our nurses are overseen by a medical director."),
         ("Do you offer telehealth?","Yes. Your visit can be upgraded to a telehealth call with our primary care provider. Telehealth visits are available to schedule for a fee.")]),
  "contact/": dict(title="Booking questions", prose="", faqs=[
         ("What's the fastest way to book an IV?",f"Text {PHONE1}. A real person replies fast and books the soonest available time."),
@@ -470,6 +500,7 @@ def business():
      "medicalSpecialty": "Nursing",
      "knowsAbout": ["IV therapy", "IV hydration", "Vitamin infusion", "Myers' cocktail", "NAD+ IV", "Glutathione IV"],
      "hasOfferCatalog": {"@id": BASE + "/iv-menu/#catalog"},
+     "employee": [{"@id": f'{BASE}/about/#{t["id"]}', "@type": "Person", "name": f'{t["name"]}, {t["creds"]}'} for t in TEAM],
     }
 
 def crumbs_html(cr):
@@ -541,7 +572,7 @@ def og_spec(path):
      "ingredients": ("What's in<br><em>your drip.</em>", "Glutathione, NAD+, vitamin C, B12, zinc<br>+ more, explained in plain language.", "Ingredient guide"),
      "how-it-works": ("Three steps.<br><em>Zero waiting rooms.</em>", "Text us. A nurse arrives.<br>Relax for 45 to 60 minutes.", "Book by text"),
      "group-iv-therapy": ("IVs for the<br><em>whole group.</em>", "Bridal parties, families + teams,<br>treated in one visit.", "Ages 10+"),
-     "about": ("Licensed nurses.<br><em>We come to you.</em>", "RN-led mobile IV therapy,<br>overseen by a medical director.", "Jupiter, FL"),
+     "about": ("ER nurses.<br><em>We come to you.</em>", "Barry Garland, RN + Andrew Wood, RN, BSN.<br>Mobile IV therapy in Jupiter, FL.", "Meet our team"),
      "safety": ("Screened first.<br><em>Every drip.</em>", "Licensed nurses + a health screening<br>before every single visit.", "RN every visit"),
      "faq": ("Good questions.<br><em>Straight answers.</em>", "Cost, safety, timing and more:<br>mobile IV therapy FAQ.", "Drips from $150"),
      "contact": ("Feel better.<br><em>Don't get up.</em>", "Text us how you're feeling<br>and where you are.", "Text to book"),
@@ -701,7 +732,7 @@ def build_home():
 <section class="sec" id="finder"><div class="w"><div class="fbox rv">
  <div class="fl"><span class="kick">Not sure?</span><h2>Tell us what's going on.</h2><p class="sub" style="font-size:17px">Tap what you're dealing with and we'll point you to a drip.</p>
  <div class="syms" role="group" aria-label="What are you dealing with?">{btns}</div>
- <p class="fine">Just a starting point. Your nurse confirms the right drip at your visit. Every IV is given by a licensed RN with 5 years of ER experience, and your visit can be upgraded to a telehealth call with our primary care provider.</p></div>
+ <p class="fine">Just a starting point. Your nurse confirms the right drip at your visit. Every IV is given by a licensed ER nurse with over a decade of emergency room experience, and your visit can be upgraded to a telehealth call with our primary care provider.</p></div>
  <div class="fr" aria-live="polite"><span class="k" id="fK">We'll individualize it</span><h3 id="fN">Treatment tailored to you</h3><span class="pp" id="fP" hidden></span><p id="fD">{e(first[2])}</p>
  <div class="btns" style="position:relative;z-index:1"><a class="btn btn-w" id="fB" href="{sms("Hi! I am dealing with flu, aches + chills.")}">{ic("chat",18)}<span>Text us your symptoms</span></a><a class="btn btn-g" id="fL" href="#" hidden>Drip details</a></div></div>
 </div></div></section>
@@ -953,21 +984,31 @@ def build_areas():
              body, [svc, faq_ld(faqs, f'{BASE}/service-areas/{a["slug"]}/')], cr)
 
 # ================================================================ ABOUT
+def team_card(t):
+    roles = "".join(f"<li>{e(r)}</li>" for r in t["roles"])
+    bio = "".join(f"<p>{e(b)}</p>" for b in t["bio"])
+    return f'''<article class="person" id="{t["id"]}">
+ <div class="ph"><div class="av" aria-hidden="true">{t["initials"]}</div>
+ <div><h3>{e(t["name"])}, <span>{e(t["creds"])}</span></h3><ul class="roles" aria-label="Roles">{roles}</ul></div></div>
+ <div class="bio">{bio}</div></article>'''
+
 def build_about():
     cr = [("Home","/"),("About","/about/")]
     body = phero(cr, "About Optimized Performance &amp; Wellness", "A Jupiter-based mobile IV therapy team of licensed nurses who come to you, so you can feel like yourself again without leaving home.") + f'''
 <section class="sec"><div class="w layout"><article>
- {answer("Optimized Performance &amp; Wellness is a mobile IV therapy provider based in Jupiter, Florida. Licensed registered nurses, overseen by a medical director, bring IV hydration and vitamin drips to homes, offices and hotels across Palm Beach County and the Treasure Coast. Every visit starts with a health screening.", "Who we are")}
+ {answer("Optimized Performance &amp; Wellness is a mobile IV therapy provider based in Jupiter, Florida. Our IVs are given by emergency room nurses Barry Garland, RN (in ER nursing since 2008) and Andrew Wood, RN, BSN (13 years of ER experience). Overseen by a medical director, they bring IV hydration and vitamin drips to homes, offices and hotels across Palm Beach County and the Treasure Coast. Every visit starts with a health screening.", "Who we are")}
  <div class="prose">
  <h2>Our approach</h2>
  <p>Our experienced healthcare team works with you to help you reach your best. Every drip on our menu is a starting point. We customize it to you and your situation, to optimize how you feel today so you can meet your goals and be your best self.</p>
  <p>We started with a simple idea: when you feel awful, the last thing you should have to do is drive to a clinic and sit in a waiting room. So we come to you.</p>
- <h2>Your care team</h2>
+ <h2>Meet our team</h2>
+ <p>Every IV is given by one of our licensed emergency room nurses.</p>
  </div>
- <div class="g2" style="gap:18px;margin-bottom:32px">
-  <div class="tile"><div class="ic">{ic("nurse")}</div><h3>Barry, RN</h3><p>Every IV is overseen by Barry, our licensed registered nurse, who brings 5 years of emergency room experience to every visit.</p></div>
+ <div class="team">{"".join(team_card(t) for t in TEAM)}</div>
+ <div class="prose"><h2>How we work</h2></div>
+ <div class="g3" style="margin-bottom:32px">
   <div class="tile"><div class="ic">{ic("steth")}</div><h3>Medical director</h3><p>Our licensed nurses are overseen by a medical director.</p></div>
-  <div class="tile"><div class="ic">{ic("chat")}</div><h3>Primary care telehealth</h3><p>Your visit can be upgraded to a telehealth call with our primary care provider. Telehealth visits are available to schedule for a fee.</p></div>
+  <div class="tile"><div class="ic">{ic("chat")}</div><h3>Primary care telehealth</h3><p>Your visit can be upgraded to a telehealth call with our primary care provider, available to schedule for a fee.</p></div>
   <div class="tile"><div class="ic">{ic("shield")}</div><h3>Screening first, always</h3><p>Every visit starts with a health screening to make sure your drip is safe and right for you. <a href="/safety/">Our safety process</a>.</p></div>
  </div>
  <div class="prose">
@@ -976,10 +1017,11 @@ def build_about():
  </div>
 </article>{aside_book()}</div></section>
 {cta()}'''
-    about = {"@type": "AboutPage", "@id": BASE + "/about/#about", "url": BASE + "/about/", "mainEntity": {"@id": BIZ_ID}}
+    about = {"@type": "AboutPage", "@id": BASE + "/about/#about", "url": BASE + "/about/", "mainEntity": {"@id": BIZ_ID},
+             "mentions": [{"@id": f'{BASE}/about/#{t["id"]}'} for t in TEAM]}
     page("about/", "About Our RN-Led Mobile IV Team",
-         "Meet Optimized Performance & Wellness: Jupiter-based licensed nurses with ER experience, overseen by a medical director, bringing IV therapy to your home.",
-         body, [about], cr, cur="about/")
+         "Meet our ER nurses, Barry Garland, RN and Andrew Wood, RN, BSN: Jupiter-based mobile IV therapy, overseen by a medical director, delivered to your home.",
+         body, [about] + [person_ld(t) for t in TEAM], cr, cur="about/")
 
 # ================================================================ SAFETY
 def build_safety():
@@ -1106,7 +1148,7 @@ def build_extras():
     guides = "\n".join(f'- [{g["title"]}]({BASE}/guides/{g["slug"]}/): {g["short"]}' for g in GUIDES)
     open(os.path.join(ROOT, "llms.txt"), "w").write(f"""# {NAME}
 
-> Mobile IV therapy based in Jupiter, Florida. A licensed registered nurse, overseen by a medical director, brings IV hydration and vitamin drips to homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast. Every visit starts with a health screening and takes 45 to 60 minutes. Drips cost $150 to $435. Book by text.
+> Mobile IV therapy based in Jupiter, Florida. Licensed emergency room nurses (Barry Garland, RN, in ER nursing since 2008; Andrew Wood, RN, BSN, 13 years of ER experience), overseen by a medical director, bring IV hydration and vitamin drips to homes, offices, hotels and rentals across Palm Beach County and the Treasure Coast. Every visit starts with a health screening and takes 45 to 60 minutes. Drips cost $150 to $435. Book by text.
 
 - Phone / text: {PHONE1} or {PHONE2}
 - Email: {EMAIL}
