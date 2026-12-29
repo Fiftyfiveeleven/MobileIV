@@ -29,6 +29,10 @@
 - [Stuart, FL](https://optimizediv.com/service-areas/stuart-fl/)
 - [West Palm Beach, FL](https://optimizediv.com/service-areas/west-palm-beach-fl/)
 
+## Full content
+- [Every page as plain text](https://optimizediv.com/llms-full.txt)
+- [About our nurses: Barry Garland, RN and Andrew Wood, RN, BSN](https://optimizediv.com/about/)
+
 ## Key pages
 - [IV menu + prices](https://optimizediv.com/iv-menu/)
 - [How it works](https://optimizediv.com/how-it-works/)

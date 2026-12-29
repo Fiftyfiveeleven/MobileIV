@@ -1,0 +1,23 @@
+{
+ "name": "Optimized Performance & Wellness",
+ "short_name": "Optimized IV",
+ "description": "Mobile IV therapy in Jupiter, Palm Beach County and the Treasure Coast.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#0C2340",
+ "icons": [
+  {
+   "src": "/favicon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

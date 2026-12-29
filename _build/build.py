@@ -6,13 +6,19 @@ Writes every page into the site root (one folder per URL, each with index.html),
 plus sitemap.xml, robots.txt and llms.txt.
 Edit the content dictionaries below and re-run to update the whole site.
 """
-import json, os, html, hashlib
+import json, os, html, hashlib, re, datetime
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://optimizediv.com"
-UPDATED = "2026-11-28"
-UPDATED_H = "November 2026"
+PUBLISHED = "2026-11-28"          # first launch of the redesigned site
+TODAY = datetime.date.today().isoformat()
+# Each page's "last modified" date is tracked automatically: when a page's content
+# changes, its date (on the page, in its schema and in sitemap.xml) moves to today.
+MOD, MOD_H = "%%MOD%%", "%%MODH%%"   # placeholders filled in per page
+LASTMOD_FILE = os.path.join(ROOT, "_build", "lastmod.json")
+LASTMOD = json.load(open(LASTMOD_FILE)) if os.path.exists(LASTMOD_FILE) else {}
+PAGE_DATES = {}
 
 NAME = "Optimized Performance & Wellness"
 PHONE1, PHONE1_T = "+1 (561) 503-0046", "+15615030046"
@@ -476,13 +482,13 @@ def footer():
     return f'''<footer><div class="w">
 <div class="ft">
   <div><a href="/" aria-label="{e(NAME)} home"><img src="/assets/logo-white.png" width="220" height="64" alt="{e(NAME)}"></a>
-  <p>Mobile IV therapy at home. A licensed nurse brings IV hydration and vitamin drips to your home, office or hotel in Jupiter, Palm Beach County and the Treasure Coast.</p>
+  <p>Mobile IV therapy at home. Licensed ER nurses bring IV hydration and vitamin drips to your home, office or hotel in Jupiter, Palm Beach County and the Treasure Coast.</p>
   <p><a href="tel:{PHONE1_T}">{PHONE1}</a><br><a href="tel:{PHONE2_T}">{PHONE2}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{IG}" rel="noopener">Instagram</a></p></div>
   <div><h4>IV Menu</h4><ul>{drips}<li><a href="/iv-menu/">Full menu + prices</a></li></ul></div>
   <div><h4>Service areas</h4><ul>{areas}</ul></div>
   <div><h4>Learn</h4><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/ingredients/">Ingredient guide</a></li><li><a href="/group-iv-therapy/">Group + event IVs</a></li><li><a href="/safety/">Safety + screening</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About us</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact + booking</a></li></ul></div>
 </div>
-<div class="fb">Last updated {UPDATED_H}. © 2026 {e(NAME)}. IV therapy is not intended to diagnose, treat, cure or prevent any disease and is not a substitute for care from your doctor. All treatments require a health screening. Prices subject to change. In an emergency, call 911.</div>
+<div class="fb">Last updated {MOD_H}. © 2026 {e(NAME)}. IV therapy is not intended to diagnose, treat, cure or prevent any disease and is not a substitute for care from your doctor. All treatments require a health screening. Prices subject to change. In an emergency, call 911.</div>
 </div></footer>
 <div class="mbar"><a class="btn btn-p" href="{sms("Hi! I'd like to book an IV.")}">{ic("chat",18)}Text us</a><a class="btn btn-o" href="tel:{PHONE1_T}">{ic("phone",18)}Call</a></div>'''
 
@@ -490,11 +496,15 @@ BIZ_ID = BASE + "/#business"
 def business():
     return {
      "@type": ["MedicalBusiness", "HealthAndBeautyBusiness"], "@id": BIZ_ID, "name": NAME, "alternateName": "Optimized IV",
-     "description": "Mobile IV therapy. A licensed nurse brings IV hydration and vitamin drips to your home, office or hotel in Jupiter, Palm Beach County and the Treasure Coast.",
+     "description": "Mobile IV therapy based in Jupiter, FL. Licensed emergency room nurses bring IV hydration and vitamin drips to your home, office or hotel across Palm Beach County and the Treasure Coast.",
      "url": BASE + "/", "telephone": ["+1-561-503-0046", "+1-561-312-6570"], "email": EMAIL,
-     "image": BASE + "/og-image.jpg", "logo": BASE + "/assets/logo-mark.png", "priceRange": "$150-$435",
+     "image": [BASE + "/og-image.jpg"] + [f'{BASE}/assets/team/{t["id"]}.jpg' for t in TEAM],
+     "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-mark.png", "width": 162, "height": 180},
+     "priceRange": "$150-$435", "slogan": "Mobile IV therapy. We come to you.",
      "currenciesAccepted": "USD",
      "address": {"@type": "PostalAddress", "addressLocality": "Jupiter", "addressRegion": "FL", "addressCountry": "US"},
+     "geo": {"@type": "GeoCoordinates", "latitude": 26.9342, "longitude": -80.0942},
+     "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+1-561-503-0046", "email": EMAIL, "areaServed": "US-FL", "availableLanguage": "English"},
      "areaServed": [{"@type": "City", "name": f'{a["city"]}, FL', "url": f'{BASE}/service-areas/{a["slug"]}/'} for a in AREAS],
      "sameAs": [IG],
      "medicalSpecialty": "Nursing",
@@ -600,16 +610,17 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
         h, sub, pill = og_spec(path)
         OG[key] = {"headline": h, "sub": sub, "pill": pill}
     og_img = f"{BASE}/og-image.jpg" if noindex else f"{BASE}/assets/og/{key}.jpg"
-    graph = [business(), {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": NAME, "publisher": {"@id": BIZ_ID}},
+    graph = [business(), {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": NAME, "alternateName": ["Optimized IV", "Optimized Performance and Wellness"], "inLanguage": "en-US", "publisher": {"@id": BIZ_ID}},
              {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "isPartOf": {"@id": BASE + "/#website"},
-              "about": {"@id": BIZ_ID}, "dateModified": UPDATED, "inLanguage": "en-US",
+              "about": {"@id": BIZ_ID}, "dateModified": MOD, "inLanguage": "en-US",
               "primaryImageOfPage": {"@type": "ImageObject", "url": og_img, "width": 1200, "height": 630}}]
     if cr: graph.append(crumbs_ld(cr))
     graph += (ld or [])
-    if NAME in title or len(title) + 35 > 66:
-        full_title = title if (NAME in title or len(title) + 15 > 70) else f"{title} | Optimized IV"
-    else:
-        full_title = f"{title} | {NAME}"
+    if NAME in title or noindex: full_title = title if NAME in title else f"{title} | {NAME}"
+    elif len(title) + 35 <= 66: full_title = f"{title} | {NAME}"
+    elif len(title) + 15 <= 66: full_title = f"{title} | Optimized IV"
+    else: full_title = title
+    img_alt = f"{NAME} logo with the headline: " + re.sub(r"<[^>]+>", " ", html.unescape(OG[key]["headline"])).replace("  ", " ").strip() if key in OG else NAME
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -629,18 +640,21 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(title)}: {e(NAME)}">
-{f'<meta property="article:published_time" content="{UPDATED}"><meta property="article:modified_time" content="{UPDATED}">' if og_type == "article" else ""}
+<meta property="og:image:alt" content="{e(img_alt)}">
+{f'<meta property="article:published_time" content="{PUBLISHED}"><meta property="article:modified_time" content="{MOD}">' if og_type == "article" else ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(full_title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_img}">
-<meta name="twitter:image:alt" content="{e(title)}: {e(NAME)}">
+<meta name="twitter:image:alt" content="{e(img_alt)}">
 <meta name="geo.region" content="US-FL"><meta name="geo.placename" content="Jupiter">
 <link rel="icon" href="/favicon-32.png" sizes="32x32"><link rel="icon" href="/favicon.png" sizes="512x512">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={ver("assets/site.css")}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
@@ -657,11 +671,17 @@ def page(path, title, desc, body, ld=None, cr=None, cur=None, og_type="website",
 '''
     out = os.path.join(ROOT, path, "index.html") if not path.endswith(".html") else os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    h = hashlib.sha1(re.sub(r"\?v=[0-9a-f]+", "", doc).encode()).hexdigest()
+    rec = LASTMOD.get(path)
+    date = rec["date"] if rec and rec["hash"] == h else TODAY
+    LASTMOD[path] = {"hash": h, "date": date}; PAGE_DATES[path] = date
+    d = datetime.date.fromisoformat(date)
+    doc = doc.replace(MOD, date).replace(MOD_H, d.strftime("%B %Y"))
     open(out, "w").write(doc)
     if not noindex: PAGES.append(path)
 
 def phero(cr, h1, lead, extra="", side=""):
-    inner = f'{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}<p class="updated">Last updated {UPDATED_H}</p>'
+    inner = f'{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>{extra}<p class="updated">Last updated {MOD_H}</p>'
     if side:
         return f'<header class="phero"><div class="w phero-g"><div>{inner}</div>{side}</div></header>'
     return f'<header class="phero"><div class="w">{inner}</div></header>'
@@ -776,7 +796,7 @@ def build_home():
 </div></section>
 {cta()}'''
     ld = [faq_ld(home_faqs, BASE + "/")]
-    page("", "Mobile IV Therapy in Jupiter, FL | Optimized Performance & Wellness",
+    page("", "Mobile IV Therapy Jupiter, FL | Optimized Performance & Wellness",
          f"Mobile IV therapy at home in Jupiter + Palm Beach County. A licensed nurse brings IV hydration and vitamin drips to you. From $150. Text {PHONE1}.",
          body, ld)
 
@@ -1108,13 +1128,13 @@ def build_guides():
         more = "".join(f'<li><a href="/guides/{x["slug"]}/">{e(x["title"])}</a></li>' for x in GUIDES if x["slug"] != g["slug"])
         body = phero(cr, e(g["title"]), e(g["short"])) + f'''
 <section class="sec"><div class="w layout"><article>
- <p class="meta">By the {e(NAME)} nursing team · Updated {UPDATED_H}</p>
+ <p class="meta">By the {e(NAME)} nursing team · Updated {MOD_H}</p>
  {answer(g["answer"])}
  <div class="prose">{content}</div>
  <p class="fine" style="margin-top:32px">This article is general information, not medical advice. IV therapy is not intended to diagnose, treat, cure or prevent any disease and is not a substitute for care from your doctor. In an emergency, call 911.</p>
 </article>{aside_book(f'<div class="box"><h3>More guides</h3><ul>{more}</ul></div>')}</div></section>
 {cta()}'''
-        art = {"@type": "Article", "@id": BASE + url + "#article", "headline": g["title"], "description": g["desc"], "datePublished": UPDATED, "dateModified": UPDATED,
+        art = {"@type": "Article", "@id": BASE + url + "#article", "headline": g["title"], "description": g["desc"], "datePublished": PUBLISHED, "dateModified": MOD,
                "author": {"@id": BIZ_ID}, "publisher": {"@id": BIZ_ID}, "mainEntityOfPage": BASE + url, "image": f'{BASE}/assets/og/{og_key(url.strip("/") + "/")}.jpg',
                "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer p"]}}
         page(url.strip("/") + "/", g["title"], g["desc"], body, [art], cr, og_type="article")
@@ -1140,9 +1160,23 @@ def build_extras():
 </div></section>'''
     page("404.html", "Page not found", "This page may have moved. Browse the IV menu, service areas or text us to book.", body, noindex=True)
 
-    urls = "\n".join(f'  <url><loc>{BASE}/{p}</loc><lastmod>{UPDATED}</lastmod><priority>{"1.0" if p=="" else "0.8" if p.count("/")==1 else "0.6"}</priority></url>' for p in PAGES)
+    urls = "\n".join(f'  <url><loc>{BASE}/{p}</loc><lastmod>{PAGE_DATES[p]}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /_build/\n\n# AI answer engines are welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+               "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot",
+               "DuckAssistBot", "Amazonbot", "meta-externalagent", "MistralAI-User", "cohere-ai", "YouBot"]
+    bots = "".join(f"User-agent: {b}\n" for b in ai_bots)
+    open(os.path.join(ROOT, "robots.txt"), "w").write(f"""# {BASE}
+# Search engines and AI answer engines are welcome to crawl and cite this site.
+
+User-agent: *
+Allow: /
+
+# AI search + answer engines (explicitly allowed)
+{bots}Allow: /
+
+Sitemap: {BASE}/sitemap.xml
+""")
     drips = "\n".join(f'- [{d["name"]} (${d["price"]})]({BASE}/iv-menu/{d["slug"]}/): {d["short"]}' for d in DRIPS)
     areas = "\n".join(f'- [{a["city"]}, FL]({BASE}/service-areas/{a["slug"]}/)' for a in AREAS)
     guides = "\n".join(f'- [{g["title"]}]({BASE}/guides/{g["slug"]}/): {g["short"]}' for g in GUIDES)
@@ -1163,6 +1197,10 @@ def build_extras():
 ## Service areas
 {areas}
 
+## Full content
+- [Every page as plain text]({BASE}/llms-full.txt)
+- [About our nurses: Barry Garland, RN and Andrew Wood, RN, BSN]({BASE}/about/)
+
 ## Key pages
 - [IV menu + prices]({BASE}/iv-menu/)
 - [How it works]({BASE}/how-it-works/)
@@ -1177,9 +1215,37 @@ def build_extras():
 {guides}
 """)
 
+def html_to_md(h):
+    """Rough HTML -> Markdown for llms-full.txt: keeps headings, lists, paragraphs, table rows."""
+    h = re.sub(r"<(script|style|svg|nav|footer|button)[^>]*>.*?</\1>", "", h, flags=re.S)
+    h = re.sub(r'<div class="mbar".*', "", h, flags=re.S)
+    h = re.sub(r'<a class="btn', '\n<a class="btn', h); h = re.sub(r"</b>(?=<)", "</b> ", h)
+    for n in range(1, 5): h = re.sub(rf"<h{n}[^>]*>(.*?)</h{n}>", lambda m: "\n\n" + "#" * (n + 1) + " " + m.group(1) + "\n\n", h, flags=re.S)
+    h = re.sub(r"<li[^>]*>", "\n- ", h); h = re.sub(r"</tr>", "\n", h); h = re.sub(r"</t[dh]>", " | ", h)
+    h = re.sub(r"<(p|div|section|header|article|summary|details|ul|ol|table|br)[^>]*>", "\n", h)
+    h = html.unescape(re.sub(r"<[^>]+>", "", h))
+    h = "\n".join(l.strip() for l in h.splitlines())
+    return re.sub(r"\n{3,}", "\n\n", h).strip()
+
+def build_llms_full():
+    out = [f"# {NAME}: full site content\n\n> Plain-text version of every page on {BASE}, for AI assistants and answer engines. Summary and index: {BASE}/llms.txt\n"]
+    for p in PAGES:
+        h = open(os.path.join(ROOT, p, "index.html")).read()
+        title = html.unescape(re.search(r"<title>(.*?)</title>", h).group(1))
+        main = re.search(r'<main id="main">(.*)</main>', h, re.S).group(1)
+        out.append(f"\n---\n\n# {title}\nURL: {BASE}/{p}\nLast updated: {PAGE_DATES[p]}\n\n{html_to_md(main)}\n")
+    open(os.path.join(ROOT, "llms-full.txt"), "w").write("".join(out))
+    json.dump({"name": NAME, "short_name": "Optimized IV", "description": "Mobile IV therapy in Jupiter, Palm Beach County and the Treasure Coast.",
+               "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#0C2340",
+               "icons": [{"src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                         {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]},
+              open(os.path.join(ROOT, "site.webmanifest"), "w"), indent=1)
+
 if __name__ == "__main__":
     build_home(); build_menu(); build_ingredients(); build_how(); build_group(); build_areas()
     build_about(); build_safety(); build_faq(); build_contact(); build_guides(); build_extras()
+    build_llms_full()
+    json.dump(LASTMOD, open(LASTMOD_FILE, "w"), indent=1, sort_keys=True)
     json.dump(OG, open(os.path.join(ROOT, "_build", "og-pages.json"), "w"), indent=1, ensure_ascii=False)
     print(f"Built {len(PAGES)} indexable pages + 404; {len(OG)} share images listed in _build/og-pages.json")
     print("Run `node _build/og.js` to (re)render share images.")
