@@ -293,7 +293,7 @@ TEAM = [
 ]
 def person_ld(t):
     return {"@type": "Person", "@id": f'{BASE}/about/#{t["id"]}', "name": t["name"], "honorificSuffix": t["creds"],
-            "url": f'{BASE}/about/#{t["id"]}', "worksFor": {"@id": BIZ_ID}, **t["ld"]}
+            "url": f'{BASE}/about/#{t["id"]}', "image": f'{BASE}/assets/team/{t["id"]}.jpg', "worksFor": {"@id": BIZ_ID}, **t["ld"]}
 
 # ---------------------------------------------------------------- content: FAQ
 FAQ = [
@@ -988,8 +988,8 @@ def team_card(t):
     roles = "".join(f"<li>{e(r)}</li>" for r in t["roles"])
     bio = "".join(f"<p>{e(b)}</p>" for b in t["bio"])
     return f'''<article class="person" id="{t["id"]}">
- <div class="ph"><div class="av" aria-hidden="true">{t["initials"]}</div>
- <div><h3>{e(t["name"])}, <span>{e(t["creds"])}</span></h3><ul class="roles" aria-label="Roles">{roles}</ul></div></div>
+ <div class="pic"><img src="/assets/team/{t["id"]}-720.webp" srcset="/assets/team/{t["id"]}-360.webp 360w, /assets/team/{t["id"]}-720.webp 720w" sizes="(max-width:760px) 92vw, 400px" width="720" height="720" loading="lazy" decoding="async" alt="{e(t["name"])}, {e(t["creds"])}, emergency room nurse with Optimized Performance &amp; Wellness"></div>
+ <div class="ph"><div><h3>{e(t["name"])}, <span>{e(t["creds"])}</span></h3><ul class="roles" aria-label="Roles">{roles}</ul></div></div>
  <div class="bio">{bio}</div></article>'''
 
 def build_about():
